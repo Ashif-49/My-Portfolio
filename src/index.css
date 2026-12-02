@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Light Mode Variables (Default) */
+:root {
+  color-scheme: light;
+  --bg-main: #F2F6FC;
+  --bg-secondary: #E8EFF8;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --panel-bg: rgba(255, 255, 255, 0.78);
+  --panel-border: rgba(148, 163, 184, 0.35);
+  --panel-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 0 24px rgba(255, 255, 255, 0.85), inset 0 1px 1.5px 0 rgba(255, 255, 255, 1), inset 0 -1px 1px 0 rgba(15, 23, 42, 0.03);
+  --panel-hover-bg: rgba(255, 255, 255, 0.9);
+  --panel-hover-border: rgba(100, 116, 139, 0.42);
+  --panel-hover-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.12), 0 0 28px rgba(56, 189, 248, 0.1), inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+
+  --card-inner-bg: rgba(248, 250, 252, 0.85);
+  --card-inner-border: rgba(203, 213, 225, 0.75);
+  --card-inner-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.9);
+  --card-inner-hover-bg: rgba(255, 255, 255, 0.98);
+  --card-inner-hover-border: rgba(148, 163, 184, 0.65);
+
+  --btn-bg: rgba(255, 255, 255, 0.88);
+  --btn-border: rgba(203, 213, 225, 0.9);
+  --btn-text: #0F172A;
+  --btn-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.9);
+  --btn-hover-bg: #FFFFFF;
+  --btn-hover-border: rgba(148, 163, 184, 0.9);
+  --btn-hover-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+
+  --btn-primary-bg: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  --btn-primary-hover-bg: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-border: rgba(15, 23, 42, 0.9);
+  --btn-primary-shadow: 0 10px 24px -5px rgba(15, 23, 42, 0.25), 0 4px 10px rgba(15, 23, 42, 0.12);
+
+  --chip-bg: rgba(255, 255, 255, 0.9);
+  --chip-border: rgba(203, 213, 225, 0.85);
+  --chip-text: #1E293B;
+  --chip-hover-bg: #FFFFFF;
+  --chip-hover-border: rgba(148, 163, 184, 0.9);
+
+  --scrollbar-track: #F2F6FC;
+  --scrollbar-thumb: rgba(100, 116, 139, 0.3);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.5);
+}
+
+/* Dark Mode Variables */
+html.dark {
+  color-scheme: dark;
+  --bg-main: #080B10;
+  --bg-secondary: #11151B;
+  --text-primary: #F5F6F7;
+  --text-secondary: #AEB4BD;
+  --text-muted: #9CA3AF;
+
+  --panel-bg: rgba(15, 20, 28, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.14);
+  --panel-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8), 0 0 24px -4px rgba(165, 196, 232, 0.05), inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.35);
+  --panel-hover-bg: rgba(18, 24, 34, 0.82);
+  --panel-hover-border: rgba(255, 255, 255, 0.25);
+  --panel-hover-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.9), 0 0 30px rgba(255, 255, 255, 0.08), inset 0 1px 2px 0 rgba(255, 255, 255, 0.32);
+
+  --card-inner-bg: rgba(255, 255, 255, 0.04);
+  --card-inner-border: rgba(255, 255, 255, 0.1);
+  --card-inner-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.15);
+  --card-inner-hover-bg: rgba(255, 255, 255, 0.075);
+  --card-inner-hover-border: rgba(255, 255, 255, 0.22);
+
+  --btn-bg: rgba(255, 255, 255, 0.055);
+  --btn-border: rgba(255, 255, 255, 0.15);
+  --btn-text: #F5F6F7;
+  --btn-shadow: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.15);
+  --btn-hover-bg: rgba(255, 255, 255, 0.11);
+  --btn-hover-border: rgba(255, 255, 255, 0.28);
+  --btn-hover-shadow: 0 0 20px rgba(255, 255, 255, 0.14), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+
+  --btn-primary-bg: linear-gradient(135deg, #FFFFFF 0%, #D8DFE8 100%);
+  --btn-primary-hover-bg: linear-gradient(135deg, #FFFFFF 0%, #E9EEF5 100%);
+  --btn-primary-text: #080B10;
+  --btn-primary-border: rgba(255, 255, 255, 0.85);
+  --btn-primary-shadow: 0 0 25px rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  --chip-bg: rgba(255, 255, 255, 0.045);
+  --chip-border: rgba(255, 255, 255, 0.12);
+  --chip-text: #E2E8F0;
+  --chip-hover-bg: rgba(255, 255, 255, 0.09);
+  --chip-hover-border: rgba(255, 255, 255, 0.24);
+
+  --scrollbar-track: #080B10;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================================================
+   Crystal Glassmorphism Utility Classes (Theme-Aware via CSS Variables)
+   ========================================================================= */
+
+.crystal-panel {
+  position: relative;
+  background: var(--panel-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.crystal-panel:hover {
+  background: var(--panel-hover-bg);
+  border-color: var(--panel-hover-border);
+  box-shadow: var(--panel-hover-shadow);
+}
+
+.crystal-card-inner {
+  position: relative;
+  background: var(--card-inner-bg);
+  border: 1px solid var(--card-inner-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--card-inner-shadow);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.crystal-card-inner:hover {
+  background: var(--card-inner-hover-bg);
+  border-color: var(--card-inner-hover-border);
+  transform: translateY(-2px);
+}
+
+/* Subtle Pill Button */
+.crystal-btn {
+  background: var(--btn-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--btn-border);
+  color: var(--btn-text);
+  box-shadow: var(--btn-shadow);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.crystal-btn:hover {
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+  box-shadow: var(--btn-hover-shadow);
+  transform: translateY(-1px);
+}
+
+/* High-Contrast Prominent CTA (Contact Me ->) */
+.crystal-btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 600;
+  box-shadow: var(--btn-primary-shadow);
+  border: 1px solid var(--btn-primary-border);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.crystal-btn-primary:hover {
+  background: var(--btn-primary-hover-bg);
+  transform: translateY(-2px) scale(1.015);
+}
+
+/* Chip style for skills */
+.crystal-chip {
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  color: var(--chip-text);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.25);
+  transition: all 0.2s ease;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.crystal-chip:hover {
+  background: var(--chip-hover-bg);
+  border-color: var(--chip-hover-border);
+  transform: translateY(-1px);
+}
+
+/* =========================================================================
+   Floating Animation Utilities & Custom Scrollbar
+   ========================================================================= */
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes floatReverseGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-1.5deg);
+  }
+}
+
+.animate-float-1 {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: floatReverseGentle 7.5s ease-in-out infinite;
+}
+
+.animate-float-3 {
+  animation: floatGentle 9s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
